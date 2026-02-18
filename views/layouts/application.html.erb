@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Ergasia Portal" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <div style="padding: 15px; background-color: #eee; margin-bottom: 20px; border-bottom: 1px solid #ccc;">
+      <% if user_signed_in? %>
+        <span>Συνδεδεμένος ως: <strong><%= current_user.email %></strong></span>
+        <%= button_to "Log out", destroy_user_session_path, method: :delete, style: "margin-left: 10px; display: inline-block;" %>
+        <br><br>
+        <%= link_to "🏠 Αρχική", posts_path %> |
+        <%= link_to "👥 Χρήστες & Φίλοι", users_index_path %> |
+        <%= link_to "📬 Μηνύματα", messages_path %> |
+
+        <%# Υπολογισμός και εμφάνιση καμπάνας %>
+        <% unread_count = current_user.notifications.where(read: false).count %>
+        <%= link_to notifications_index_path, style: "text-decoration: none; color: black;" do %>
+          🔔 Ειδοποιήσεις
+          <% if unread_count > 0 %>
+            <span style="background: red; color: white; border-radius: 50%; padding: 2px 7px; font-size: 12px; font-weight: bold; margin-left: 5px;">
+              <%= unread_count %>
+            </span>
+          <% end %>
+        <% end %>
+
+      <% else %>
+        <%= link_to "Login", new_user_session_path %> |
+        <%= link_to "Sign up", new_user_registration_path %>
+        <%= button_to "Σύνδεση με Google", user_google_oauth2_omniauth_authorize_path, data: { turbo: false }, style: "background: #4285F4; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer;" %>
+      <% end %>
+    </div>
+
+    <div style="padding: 20px;">
+      <%= yield %>
+    </div>
+
+  </body>
+</html>

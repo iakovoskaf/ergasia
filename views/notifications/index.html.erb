@@ -1,0 +1,18 @@
+<div style="max-width: 600px; margin: 20px auto; padding: 20px;">
+  <h2>🔔 Οι Ειδοποιήσεις μου</h2>
+
+  <% if @notifications.any? %>
+    <ul style="list-style: none; padding: 0;">
+      <% @notifications.each do |notification| %>
+        <li style="padding: 10px; border-bottom: 1px solid #ddd;">
+  <%= notification.content %> 
+  <%= link_to "Προβολή Μηνυμάτων", messages_path, style: "margin-left: 15px; color: blue;" %>
+</li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Δεν υπάρχουν ειδοποιήσεις.</p>
+  <% end %>
+
+  <%= link_to "🔙 Πίσω", root_path %>
+</div>

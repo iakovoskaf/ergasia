@@ -1,0 +1,44 @@
+<div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+  <h1>📬 Τα Μηνύματά μου</h1>
+
+  <% if @messages.any? %>
+    <% @messages.each do |message| %>
+      <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 8px; background-color: #fff;">
+        <strong>Από:</strong> <%= message.sender.email %> <br>
+        <small style="color: gray;"><%= time_ago_in_words(message.created_at) %> πριν</small>
+        <hr style="margin: 5px 0;">
+        <p style="font-size: 1.1em;"><%= message.body %></p>
+        <button onclick="openChat('<%= message.sender_id %>', '<%= message.sender.email %>')" style="background: #28a745; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-top: 5px;">
+  ↩️ Απάντηση
+</button>
+      </div>
+    <% end %>
+  <% else %>
+    <p>Δεν έχεις λάβει κανένα μήνυμα ακόμα.</p>
+  <% end %>
+ <br>
+  <%= link_to "🔙 Πίσω στους Χρήστες", users_index_path, style: "text-decoration: none; color: blue;" %>
+</div>
+<div id="chatPopup" class="modal-chat" style="display: none; position: fixed; bottom: 20px; right: 20px; width: 300px; border: 2px solid #333; background: white; z-index: 1000; border-radius: 10px; padding: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <strong id="chatWith">Απάντηση</strong>
+    <button onclick="closeChat()" style="background:none; border:none; cursor:pointer; font-weight:bold;">X</button>
+  </div>
+  <hr>
+  <%= form_with(model: Message.new, local: true) do |f| %>
+    <%= f.hidden_field :receiver_id, id: "receiver_id_field" %>
+    <%= f.text_area :body, placeholder: "Γράψε την απάντησή σου...", style: "width: 90%; height: 70px; margin-bottom: 10px;" %>
+    <%= f.submit "Αποστολή", style: "width: 100%; background: #007bff; color: white; border: none; padding: 8px; border-radius: 5px; cursor: pointer;" %>
+  <% end %>
+</div>
+
+<script>
+function openChat(userId, userEmail) {
+  document.getElementById('chatPopup').style.display = 'block';
+  document.getElementById('receiver_id_field').value = userId;
+  document.getElementById('chatWith').innerText = "Προς: " + userEmail;
+}
+function closeChat() {
+  document.getElementById('chatPopup').style.display = 'none';
+}
+</script>

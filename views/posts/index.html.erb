@@ -1,0 +1,32 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Posts" %>
+
+<div style="margin-bottom: 20px; padding: 10px; background-color: #f0f0f0;">
+  <h3>🔍 Αναζήτηση</h3>
+  <%= form_with(url: posts_path, method: :get, local: true) do |form| %>
+    <%= form.text_field :search, placeholder: "Ψάξε τίτλο ή κατηγορία...", style: "padding: 5px; width: 300px;" %>
+    <%= form.submit "Αναζήτηση", style: "padding: 5px;" %>
+    <%= link_to "Καθαρισμός", posts_path, style: "margin-left: 10px;" %>
+  <% end %>
+</div>
+
+<h1>Posts</h1>
+
+<h3>Αναζήτηση Posts</h3>
+<%= form_with url: posts_path, method: :get, local: true do |form| %>
+  <%= form.text_field :search, placeholder: "Τίτλος ή Κατηγορία..." %>
+  <%= form.submit "Αναζήτηση" %>
+<% end %>
+<hr>
+
+<div id="posts">
+  <% @posts.each do |post| %>
+    <%= render post %>
+    <p>
+      <%= link_to "Show this post", post %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New post", new_post_path %>

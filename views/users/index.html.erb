@@ -1,0 +1,50 @@
+<h1>Όλοι οι Χρήστες</h1>
+
+<ul>
+  <% @users.each do |user| %>
+    <% next if user == current_user %>
+    <li>
+      <strong><%= user.email %></strong>
+      
+      <% if current_user.friends.include?(user) %>
+        (Ήδη φίλος)
+      <% else %>
+        <%= button_to "Προσθήκη Φίλου", add_friend_path(user), method: :post %>
+      <% end %>
+
+      <button onclick="openChat('<%= user.id %>', '<%= user.email %>')" style="margin-left: 10px;">✉️ Μήνυμα</button>
+    </li>
+  <% end %>
+</ul>
+
+<hr>
+<h3>Οι Φίλοι μου</h3>
+<ul>
+  <% current_user.friends.each do |friend| %>
+    <li><%= friend.email %></li>
+  <% end %>
+</ul>
+
+<div id="chatPopup" class="modal-chat">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <strong id="chatWith">Νέο Μήνυμα</strong>
+    <button onclick="closeChat()" style="background:none; border:none; cursor:pointer; font-weight:bold;">X</button>
+  </div>
+  <hr>
+  <%= form_with(model: Message.new, local: true) do |f| %>
+    <%= f.hidden_field :receiver_id, id: "receiver_id_field" %>
+    <%= f.text_area :body, placeholder: "Γράψε το μήνυμά σου εδώ...", style: "width: 90%; height: 70px; margin-bottom: 10px;" %>
+    <%= f.submit "Αποστολή", style: "width: 100%; background: #007bff; color: white; border: none; padding: 8px; border-radius: 5px; cursor: pointer;" %>
+  <% end %>
+</div>
+
+<script>
+function openChat(userId, userEmail) {
+  document.getElementById('chatPopup').style.display = 'block';
+  document.getElementById('receiver_id_field').value = userId;
+  document.getElementById('chatWith').innerText = "Προς: " + userEmail;
+}
+function closeChat() {
+  document.getElementById('chatPopup').style.display = 'none';
+}
+</script>
